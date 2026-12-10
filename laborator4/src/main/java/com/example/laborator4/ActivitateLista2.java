@@ -22,6 +22,7 @@ public class ActivitateLista2 extends AppCompatActivity {
     private List<Floare> floare = null;
     private int idModificat =0;
     private FloareBaseAdapterS6 adapterCustom = null;
+    private FloareDAO dao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +37,19 @@ public class ActivitateLista2 extends AppCompatActivity {
         if (listaFlori == null) {
             listaFlori = new ArrayList<>();
         }
+
+        //meth de selectie a tuturor inregistrarilor (pct 2, lab 10)
+        dao = FloriDatabase.getInstance(getApplicationContext()).getFloareDao();
+        List<Floare> floriDinBaza = dao.getToateFlorile();
+
+        ArrayList<Floare> floriNesalvate = new ArrayList<>();
+        for (Floare f : listaFlori) {
+            if (f.getId() == 0) {
+                floriNesalvate.add(f);
+            }
+        }
+        listaFlori = floriNesalvate;
+        listaFlori.addAll(floriDinBaza);
 
 //        adapter = new ArrayAdapter<>(
 //                this,
@@ -75,6 +89,8 @@ public class ActivitateLista2 extends AppCompatActivity {
 
         //asta e stergerea
         lvFlori.setOnItemLongClickListener((parent, view, position, id) -> {
+            dao.deleteFloare(listaFlori.get(position));
+
             listaFlori.remove(position);
             adapterCustom.notifyDataSetChanged();
 
@@ -91,6 +107,7 @@ public class ActivitateLista2 extends AppCompatActivity {
         if (requestCode == 209 && resultCode == RESULT_OK) {
             if (data != null) {
                 Floare floareModificata = data.getParcelableExtra("floare_key");
+                dao.updateFloare(floareModificata);
                 listaFlori.set(idModificat, floareModificata);
                 adapterCustom.notifyDataSetChanged();
             }

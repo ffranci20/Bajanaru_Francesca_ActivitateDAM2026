@@ -4,10 +4,18 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 
 //in loc sa trimit fiecare atribut printr un intent, transmit un obiect intreg de tip floare
 //de aceea clasa trebuie sa implementeze Parcelable
+@Entity(tableName = "Floare")
 public class Floare implements Parcelable {
+
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
     private String denumire;
     private boolean areSpini;
     private String tipMediu;
@@ -19,6 +27,8 @@ public class Floare implements Parcelable {
 
     }
 
+
+    @Ignore
     public Floare(String _denumire, boolean _areSpini, String _tipMediu, String _culoare, float _rating, boolean _estePerena) {
         this.denumire = _denumire;
         this.areSpini = _areSpini;
@@ -26,6 +36,14 @@ public class Floare implements Parcelable {
         this.culoare = _culoare;
         this.rating = _rating;
         this.estePerena = _estePerena;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getDenumire() {
@@ -75,9 +93,10 @@ public class Floare implements Parcelable {
     public void setEstePerena(boolean estePerena) {
         this.estePerena = estePerena;
     }
-
+    @Ignore
     //constructorul privat care citeste datele din pachet in aceeasi ordine
     protected Floare(Parcel in) {
+        id = in.readInt();
         denumire = in.readString();
         areSpini = in.readByte() != 0; // boolean se citeste ca byte
         tipMediu = in.readString();
@@ -107,6 +126,7 @@ public class Floare implements Parcelable {
     //aici se scriu atributele in pachet, impacheteaza atributele obiectului intrun flux de date
     @Override
     public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(denumire);
         dest.writeByte((byte) (areSpini ? 1 : 0));
         dest.writeString(tipMediu);

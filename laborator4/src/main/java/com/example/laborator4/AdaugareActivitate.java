@@ -97,6 +97,22 @@ public class AdaugareActivitate extends AppCompatActivity {
 
             Floare floareNoua = new Floare(denumire, areSpini, mediu, culoare, rating, estePerena);
 
+            FloareDAO dao = FloriDatabase.getInstance(getApplicationContext()).getFloareDao();
+
+            //adaugat in plus la seminarul de bd
+            if (it.hasExtra("floare")) {
+                Floare floareVeche = it.getParcelableExtra("floare");
+                floareNoua.setId(floareVeche.getId());
+            } else {
+                if (dao.getFloareDupaDenumire(denumire) != null) {
+                    Toast.makeText(this, "Exista deja o floare cu aceasta denumire", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                //inserare in baza de date
+                long idNou = dao.insertFloare(floareNoua);
+                floareNoua.setId((int) idNou);
+            }
+
             Intent intent = new Intent();
             intent.putExtra("floare_key", floareNoua);
             setResult(RESULT_OK, intent);
