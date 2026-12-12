@@ -1,0 +1,23 @@
+{
+  "magazin": "Tablete Shop",
+  "tablete": [
+    {
+      "idTableta": "J01",
+      "model": "iPad Air",
+      "spatiu": "64GB",
+      "areHusa": true
+    },
+    {
+      "idTableta": "J02",
+      "model": "Samsung Galaxy Tab S9",
+      "spatiu": "1TB",
+      "areHusa": false
+    },
+    {
+      "idTableta": "J03",
+      "model": "Lenovo Tab M10",
+      "spatiu": "16GB",
+      "areHusa": true
+    }
+  ]
+}
